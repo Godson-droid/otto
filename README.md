@@ -1,6 +1,6 @@
 # Otto
 
-Otto is a payment app for freelancers and small merchants on the Aevum testnet, built for the Aevum Builder Challenge. A seller sends a buyer one exact bill. The buyer pays that exact amount in tUSD8, with their own wallet or with a signed authorisation that needs no gas token at all. An AI agent can also be given a small, capped budget to pay approved bills on the owner's behalf, and the owner can take that budget back at any moment.
+Otto is built around one rule. An agent should never be able to move money the owner did not agree to, in an amount the owner did not agree to, to a seller the owner did not approve. Otto enforces that rule on chain, not in the agent software, and the proof is public. On the live Aevum testnet, the agent tried to pay a bill of 1.00 tUSD8 against a per payment cap of 0.75 tUSD8 and the chain refused it; nothing moved. An agent payment of 0.50 tUSD8 inside the same budget settled normally. The contract that governs the agent holds no funds and keeps no custody: it only checks a total cap, a per payment cap, a list of approved sellers, and an expiry, and the owner can revoke the budget at any moment. Every bill is a quote signed by the seller, binding the invoice, the payer, the exact amount, and the expiry, and settlement verifies both signatures before a single token moves.
 
 ## Why Otto exists
 
