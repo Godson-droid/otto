@@ -1,0 +1,30 @@
+{
+  "settlements": 565,
+  "settlementVolumeUnits": "10923413",
+  "refusals": 112,
+  "refusalsByClass": {
+    "over-per-payment-cap": 14,
+    "over-total-cap": 12,
+    "seller-not-allowlisted": 12,
+    "expired-budget": 12,
+    "expired-quote": 12,
+    "wrong-amount": 12,
+    "forged-or-wrong-signer": 14,
+    "revoked-budget": 12,
+    "double-settlement": 12
+  },
+  "budgets": {
+    "B1": 1,
+    "B2": 2,
+    "B3": 3,
+    "B4": 4,
+    "B5": 5,
+    "B6": 6
+  },
+  "contracts": {
+    "settle1": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+    "settle2": "0x91ABE344F88c312362bB9DE5a1E71B1461971b67",
+    "budgets": "0xFD3b97d289c303322e5C3BFcF6Fa34AFFA4151BA"
+  },
+  "startTotal": "5000000"
+}

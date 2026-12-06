@@ -17,5 +17,10 @@ remappings = [
 aevum = "https://rpc-test.qday.info"
 local = "http://127.0.0.1:8545"
 
+[invariant]
+runs = 128
+depth = 40
+fail_on_revert = false
+
 [fmt]
 line_length = 110

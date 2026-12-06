@@ -5,4 +5,4 @@
 # Usage, from the repo root: sh eval/run.sh
 set -e
 cd "$(dirname "$0")/../contracts"
-forge test --match-contract InjectionEvalForkTest --fork-url https://rpc-test.qday.info -vv
+forge test --match-contract "InjectionEvalForkTest|InjectionEvalScaleForkTest" --fork-url https://rpc-test.qday.info -vv
