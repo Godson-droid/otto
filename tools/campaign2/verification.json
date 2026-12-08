@@ -1,0 +1,83 @@
+{
+  "settlementsInLedger": 1582,
+  "settlementsVerifiedOnChain": 1582,
+  "refusalsInLedger": 112,
+  "refusalsVerifiedOnChain": 112,
+  "budgets": {
+    "B1": {
+      "id": 8,
+      "totalCap": "20000000",
+      "perPaymentCap": "100000",
+      "spentOnChain": "11266900",
+      "spentInLedger": "11266900",
+      "remaining": "8733100",
+      "revoked": false,
+      "match": true
+    },
+    "B2": {
+      "id": 9,
+      "totalCap": "16000000",
+      "perPaymentCap": "50000",
+      "spentOnChain": "6264678",
+      "spentInLedger": "6264678",
+      "remaining": "9735322",
+      "revoked": false,
+      "match": true
+    },
+    "B3": {
+      "id": 10,
+      "totalCap": "300000",
+      "perPaymentCap": "250000",
+      "spentOnChain": "300000",
+      "spentInLedger": "300000",
+      "remaining": "0",
+      "revoked": false,
+      "match": true
+    },
+    "B4": {
+      "id": 11,
+      "totalCap": "6000000",
+      "perPaymentCap": "100000",
+      "spentOnChain": "2161762",
+      "spentInLedger": "2161762",
+      "remaining": "3838238",
+      "revoked": false,
+      "match": true
+    },
+    "B5": {
+      "id": 12,
+      "totalCap": "1000000",
+      "perPaymentCap": "100000",
+      "spentOnChain": "240012",
+      "spentInLedger": "240012",
+      "remaining": "759988",
+      "revoked": false,
+      "match": true
+    },
+    "B6": {
+      "id": 13,
+      "totalCap": "1000000",
+      "perPaymentCap": "100000",
+      "spentOnChain": "198046",
+      "spentInLedger": "198046",
+      "remaining": "801954",
+      "revoked": true,
+      "match": true
+    }
+  },
+  "startTotal": "5000000",
+  "endTotal": "4960000",
+  "floatReconciles": false,
+  "endBalances": {
+    "deployer": "80000",
+    "merchant1": "14905",
+    "payer1": "617985",
+    "agent1": "899715",
+    "relayer": "0",
+    "merchant2": "1736721",
+    "agent2": "1154057",
+    "payer2": "456617"
+  },
+  "failedSettlements": [],
+  "failedRefusals": []
+}
