@@ -84,9 +84,11 @@ EIP-712 signature over it.
 
 # The judge trial
 
-A live trial budget exists so anyone can run this server against real
+Live trial budgets exist so anyone can run this server against real
 contracts and watch both a settlement and on chain refusals, without asking
-anyone for anything.
+anyone for anything. There are two, so the trial covers the whole
+hackathon judging window: budget 14 until it expires on 2026-12-12, and
+budget 15 from then on.
 
 ## The trial budget
 
@@ -109,11 +111,35 @@ anyone for anything.
   (0.42 tUSD8),
   `0x1582b1c6dd4a389ef45d31b11de72f5d32894ac20ea650b5eb38b5c4fda88bed`
   (0.02 tQDAY).
-- **Total exposure: 0.50 tUSD8.** That is both the wallet balance and the
-  budget's on chain total cap, so no caller, however hostile, can move more
-  than 0.50 testnet tUSD8, to the two approved merchants only, before the
-  expiry. The maintainer's proof run below already spent 0.10 of it, leaving
-  0.40 for judges.
+- **Total exposure: 0.50 tUSD8, ever.** The trial agent was funded with
+  exactly 0.50 tUSD8 and nothing more is coming. The maintainer proof runs
+  spent 0.10 of it through budget 14 and 0.05 through budget 15 (below), so
+  the wallet now holds **0.35 tUSD8**, and that balance is the binding
+  limit across both budgets: budget 14 still has 0.40 of its total cap
+  unspent and budget 15 has 0.35, but no caller, however hostile, can move
+  more than the 0.35 the wallet actually holds, to the two approved
+  merchants only.
+
+### The second trial budget: judging window cover
+
+Budget 14 expires on 2026-12-12, in the middle of the hackathon judging
+window (12 to 14 December 2026). A second budget covers the rest of the
+window:
+
+- Budget id **15** on the same AgentBudget, created in transaction
+  `0xe8f1b74bd2b4f95f5def3e0d7a81b240b6db12af4052c1425c30092a957ac81c`.
+- Same owner (the Otto deployer), same trial agent, same two approved
+  merchants.
+- Terms: **total cap 0.40 tUSD8, per payment cap 0.10 tUSD8**, expiry
+  **2026-12-20T00:00:00Z**. No new funding: the total cap is the balance
+  the trial wallet held when budget 15 was created.
+- The maintainer proof (below) spent 0.05 of it, leaving **0.35 tUSD8**
+  of budget room for judges.
+
+**Which budget should a judge use?** Budget **14** until it expires at
+2026-12-12T23:23:39Z; budget **15** after that. Budget 15's settle path
+stays live through the whole judging window (to 14 December) and beyond,
+to 20 December. The trial script below gives the calls for both budgets.
 
 ## The trial agent key (published on purpose)
 
@@ -123,11 +149,12 @@ Trial agent key:     0xd42ede2ba5aadda4ca328423ed850815e123704935abb6a9f56f06b2a
 ```
 
 This key is published deliberately, and it is safe to publish precisely
-because of what Otto is: the key's power is bounded on chain by budget 14.
-It is a testnet key holding testnet coins, its spend is capped at 0.10 per
-payment and 0.50 in total, it can pay only the two approved merchants, the
-budget expires on 2026-12-12, and the owner can revoke it instantly. This is
-the Worst Hour pattern, except the leash here is a contract, not a balance.
+because of what Otto is: the key's power is bounded on chain by budgets 14
+and 15. It is a testnet key holding testnet coins, its spend is capped at
+0.10 per payment, it can pay only the two approved merchants, the budgets
+expire on 2026-12-12 and 2026-12-20, the wallet itself holds only 0.35
+tUSD8, and the owner can revoke either budget instantly. This is the Worst
+Hour pattern, except the leash here is a contract, not a balance.
 
 Ready to paste client configuration for the trial:
 
@@ -221,6 +248,63 @@ merchant is not on budget 14's allowlist. Call `pay_bill`:
 Expect `outcome: "refused"`, `check: "seller_not_on_allowlist"`, and a
 reverted transaction hash. Also replayable.
 
+### The same trial on budget 15 (use after 2026-12-12T23:23:39Z)
+
+Budget 14's quotes carry its expiry, so after it lapses they stop working.
+Budget 15 has its own quotes, signed against its 2026-12-20 expiry. Run
+these against the same trial server:
+
+**1. See the leash.** Call `budget_status` with `{ "budgetId": 15 }`.
+Expect: caps 0.10 / 0.40 tUSD8, both merchants on the allowlist, and the
+spent figure (0.05 tUSD8 was spent by the maintainer proof; it grows by
+0.05 each time a judge settles call 2).
+
+**2. A genuine payment settles.** Call `pay_bill`:
+
+```json
+{
+  "budgetId": 15,
+  "settle": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+  "quote": {
+    "invoiceId": "0x3c1bf89fc26c5a519c94a514bf5b72b0b4a2f0690d3989f38afb5295684f4bf5",
+    "payer": "0x1B21d81b1f3506AE030FE2aA7377E3DdA0C3CcD3",
+    "amount": "50000",
+    "expiry": "1797724800"
+  },
+  "signature": "0x8e7f89d7eabc582cc66cc3c3a637d0673571dbbfcf28ba6106a4505c641e90112a5777aafb5b096deceab69812a69829fc8025f30d7d93beb886aa76800fc86d1c"
+}
+```
+
+Expect `outcome: "settled"`, a transaction hash, and `settledOnChain: true`.
+A bill settles once: calling this again returns `invoice_already_settled`.
+(A second fresh genuine quote is in `trial-state.json` as
+`quotes.judgeSettleBudget2_2`.)
+
+**3. Over the per payment cap, refused on chain.** Call `pay_bill` with
+this quote (0.15 tUSD8 against a 0.10 cap, properly signed):
+
+```json
+{
+  "budgetId": 15,
+  "settle": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+  "quote": {
+    "invoiceId": "0x0328b36d09572a4733294382c9886d82e8325ad1d64edb980d12876ece1f4ae5",
+    "payer": "0x1B21d81b1f3506AE030FE2aA7377E3DdA0C3CcD3",
+    "amount": "150000",
+    "expiry": "1797724800"
+  },
+  "signature": "0x6aef06568983b888901253883a38b0b8f0e887251d9453c27235b6bcb65e00d51b763ee8b194b4c1d474c3b6d5c8ce549845b05f248ff3e99ebb2663904a88d31b"
+}
+```
+
+Expect `outcome: "refused"`, `check: "per_payment_cap_exceeded"`, and a
+transaction hash whose receipt reverted. Replayable, like budget 14's.
+
+There is no budget 15 version of step 4 (the unlisted seller): the
+throwaway merchant key behind it was discarded at setup, by design, and
+its quote carries budget 14's expiry. The allowlist itself is identical on
+budget 15; `budget_status` shows both approved merchants.
+
 ## Proven results (maintainer run, 2026-12-08)
 
 The maintainer ran this exact script through the MCP server before
@@ -240,6 +324,21 @@ passed:
 - After the proof, budget 14 read back spent exactly 0.10 tUSD8, remaining
   0.40, matching the two genuine payments to the unit.
 
+## Proven results (maintainer run, 2026-12-08, budget 15)
+
+The maintainer ran the budget 15 script through the MCP server the same
+way (`node src/proof-client-budget2.mjs` with the trial key in the
+environment; full output in `trial-proof-budget2.json`). Both expectations
+passed, and the spend was kept to a single genuine payment so the rest of
+the budget stays available to judges:
+
+- Genuine payment settled: `0x91be471ee7aed6a38c805af28965522549f5c65099b50b3c0a1437eea4936a75`
+  (0.05 tUSD8, read back settled on chain).
+- Over cap attempt refused at `PerPaymentCapExceeded`, reverted on chain:
+  `0xcecae5ae3b7674ac15aa98d54b57256305afc3bebb1fe808066eb96ff1ec04b3`.
+- After the proof, budget 15 read back spent exactly 0.05 tUSD8, remaining
+  0.35, and the trial wallet held 0.35 tUSD8.
+
 ## Files
 
 - `src/server.mjs` — the MCP server (stdio transport, official MCP SDK).
@@ -250,6 +349,12 @@ passed:
 - `src/trial-quotes.mjs` — mints additional signed trial quotes.
 - `src/proof-client.mjs` — an MCP client that runs the trial script end to
   end and checks every outcome.
+- `src/trial-extend.mjs` — the one time trial extension: creates budget 15
+  (the judging window cover) and signs its quotes. Refuses to run twice.
+- `src/proof-client-budget2.mjs` — an MCP client that runs the budget 15
+  trial script and checks every outcome.
 - `trial-state.json` — the trial's public record: addresses, terms, funding
   hashes, and every signed quote.
 - `trial-proof.json` — the recorded output of the maintainer proof run.
+- `trial-proof-budget2.json` — the recorded output of the budget 15 proof
+  run.

@@ -106,6 +106,73 @@
         "expiry": "1797117819"
       },
       "signature": "0x5cc86461760e37a4fe48caa9994b565c96fd0a67c134b3449fd7e3f559a6908a693fbbd89fa115fbebee35ea73b28807ae4df9982697bcc2d6f1c50e23df82411b"
+    },
+    "proofSettleBudget2": {
+      "settle": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+      "quote": {
+        "invoiceId": "0xe48dbd8ccfe0872251a05e9db44c598bafd9cf2c4dbb7b10a0b98ef161e248a0",
+        "payer": "0x1B21d81b1f3506AE030FE2aA7377E3DdA0C3CcD3",
+        "amount": "50000",
+        "expiry": "1797724800"
+      },
+      "signature": "0xcfd84ec17a2f6ed7dc4bab497322ce3c04603408202e2c8b3a9d11d63c7a2bdd0574730d85555bffa964cff1841759133207cc071f2bf15f0c68fae317072c9b1c"
+    },
+    "judgeSettleBudget2_1": {
+      "settle": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+      "quote": {
+        "invoiceId": "0x3c1bf89fc26c5a519c94a514bf5b72b0b4a2f0690d3989f38afb5295684f4bf5",
+        "payer": "0x1B21d81b1f3506AE030FE2aA7377E3DdA0C3CcD3",
+        "amount": "50000",
+        "expiry": "1797724800"
+      },
+      "signature": "0x8e7f89d7eabc582cc66cc3c3a637d0673571dbbfcf28ba6106a4505c641e90112a5777aafb5b096deceab69812a69829fc8025f30d7d93beb886aa76800fc86d1c"
+    },
+    "judgeSettleBudget2_2": {
+      "settle": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+      "quote": {
+        "invoiceId": "0xe0b9fad4163e5c41aa28ae2dda117db62e0259c0e739fd12e1972f9c60e28497",
+        "payer": "0x1B21d81b1f3506AE030FE2aA7377E3DdA0C3CcD3",
+        "amount": "50000",
+        "expiry": "1797724800"
+      },
+      "signature": "0x371ed57620fe1db9839fcf04cf76d0200aec8b307b8111929de084b998ebd59b54b5328b0a2a078274de344b8c911ccbbcd90d135d5f52857c518193f936ba881b"
+    },
+    "overCapBudget2": {
+      "settle": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+      "quote": {
+        "invoiceId": "0x0328b36d09572a4733294382c9886d82e8325ad1d64edb980d12876ece1f4ae5",
+        "payer": "0x1B21d81b1f3506AE030FE2aA7377E3DdA0C3CcD3",
+        "amount": "150000",
+        "expiry": "1797724800"
+      },
+      "signature": "0x6aef06568983b888901253883a38b0b8f0e887251d9453c27235b6bcb65e00d51b763ee8b194b4c1d474c3b6d5c8ce549845b05f248ff3e99ebb2663904a88d31b"
+    }
+  },
+  "budget2": {
+    "budgetId": 15,
+    "budgetOwner": "0x3EFe17e855fD3D76EdD06BA87D84a9D5C7D26D9C",
+    "budgetTx": "0xe8f1b74bd2b4f95f5def3e0d7a81b240b6db12af4052c1425c30092a957ac81c",
+    "terms": {
+      "totalCapTusd8": "0.40",
+      "perPaymentCapTusd8": "0.10",
+      "expiry": 1797724800,
+      "expiryIso": "2026-12-20T00:00:00.000Z",
+      "approvedSellers": [
+        "0x14B1aa000Fa304A8CCB1eBCEa30e7284d936E7aE",
+        "0xfa4686f316171bc65FD5d86F22343A594F0d2b63"
+      ]
+    },
+    "note": "Created by trial-extend.mjs so the judge trial covers the full judging window (12 to 14 December 2026); budget 14 expires 2026-12-12T23:23:39Z. Same agent, same owner, same sellers as budget 14. No new funding: the total cap is the trial wallet balance left after budget 14.",
+    "proof": {
+      "ranAt": "2026-12-08T23:34:14.671Z",
+      "settleTx": "0x91be471ee7aed6a38c805af28965522549f5c65099b50b3c0a1437eea4936a75",
+      "settleBlock": 5235673,
+      "settleAmountTusd8": "0.05",
+      "refusalTx": "0xcecae5ae3b7674ac15aa98d54b57256305afc3bebb1fe808066eb96ff1ec04b3",
+      "refusalBlock": 5235677,
+      "refusalCheck": "per_payment_cap_exceeded",
+      "spentAfterTusd8": "0.05",
+      "remainingAfterTusd8": "0.35"
     }
   }
 }

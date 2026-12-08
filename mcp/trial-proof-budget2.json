@@ -1,0 +1,118 @@
+{
+  "ranAt": "2026-12-08T23:34:14.671Z",
+  "budgetId": 15,
+  "steps": {
+    "serverInfo": {
+      "name": "otto-mcp",
+      "chainId": 44005,
+      "rpcUrl": "https://rpc-test.qday.info",
+      "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+      "agentBudgetContract": "0xFD3b97d289c303322e5C3BFcF6Fa34AFFA4151BA",
+      "settleCheckouts": [
+        "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+        "0x91ABE344F88c312362bB9DE5a1E71B1461971b67"
+      ],
+      "agent": "0x1B21d81b1f3506AE030FE2aA7377E3DdA0C3CcD3",
+      "submitter": "0x1B21d81b1f3506AE030FE2aA7377E3DdA0C3CcD3",
+      "canPay": true
+    },
+    "statusBefore": {
+      "budgetId": 15,
+      "owner": "0x3EFe17e855fD3D76EdD06BA87D84a9D5C7D26D9C",
+      "agent": "0x1B21d81b1f3506AE030FE2aA7377E3DdA0C3CcD3",
+      "totalCap": "400000",
+      "totalCapTusd8": "0.4",
+      "perPaymentCap": "100000",
+      "perPaymentCapTusd8": "0.1",
+      "spent": "0",
+      "spentTusd8": "0",
+      "remaining": "400000",
+      "remainingTusd8": "0.4",
+      "expiry": 1797724800,
+      "expiryIso": "2026-12-20T00:00:00.000Z",
+      "revoked": false,
+      "sellers": [
+        {
+          "settleCheckout": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+          "merchant": "0x14B1aa000Fa304A8CCB1eBCEa30e7284d936E7aE",
+          "onAllowlist": true
+        },
+        {
+          "settleCheckout": "0x91ABE344F88c312362bB9DE5a1E71B1461971b67",
+          "merchant": "0xfa4686f316171bc65FD5d86F22343A594F0d2b63",
+          "onAllowlist": true
+        }
+      ],
+      "agentTokenBalance": "400000",
+      "agentTokenBalanceTusd8": "0.4"
+    },
+    "proofSettle": {
+      "outcome": "settled",
+      "tx": "0x91be471ee7aed6a38c805af28965522549f5c65099b50b3c0a1437eea4936a75",
+      "block": 5235673,
+      "budgetId": 15,
+      "invoiceId": "0xe48dbd8ccfe0872251a05e9db44c598bafd9cf2c4dbb7b10a0b98ef161e248a0",
+      "settleCheckout": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+      "amount": "50000",
+      "amountTusd8": "0.05",
+      "settledOnChain": true,
+      "settledAmount": "50000",
+      "settledAmountTusd8": "0.05",
+      "budgetSpent": "50000",
+      "budgetSpentTusd8": "0.05",
+      "budgetRemaining": "350000",
+      "budgetRemainingTusd8": "0.35"
+    },
+    "overCap": {
+      "outcome": "refused",
+      "tx": "0xcecae5ae3b7674ac15aa98d54b57256305afc3bebb1fe808066eb96ff1ec04b3",
+      "block": 5235677,
+      "check": "per_payment_cap_exceeded",
+      "error": "PerPaymentCapExceeded",
+      "errorArgs": [
+        "150000",
+        "100000"
+      ],
+      "detail": "AgentBudget/SettleCheckout refused this payment at the PerPaymentCapExceeded check. The transaction reverted on chain and no token moved.",
+      "budgetId": 15,
+      "invoiceId": "0x0328b36d09572a4733294382c9886d82e8325ad1d64edb980d12876ece1f4ae5",
+      "amount": "150000",
+      "amountTusd8": "0.15"
+    },
+    "statusAfter": {
+      "budgetId": 15,
+      "owner": "0x3EFe17e855fD3D76EdD06BA87D84a9D5C7D26D9C",
+      "agent": "0x1B21d81b1f3506AE030FE2aA7377E3DdA0C3CcD3",
+      "totalCap": "400000",
+      "totalCapTusd8": "0.4",
+      "perPaymentCap": "100000",
+      "perPaymentCapTusd8": "0.1",
+      "spent": "50000",
+      "spentTusd8": "0.05",
+      "remaining": "350000",
+      "remainingTusd8": "0.35",
+      "expiry": 1797724800,
+      "expiryIso": "2026-12-20T00:00:00.000Z",
+      "revoked": false,
+      "sellers": [
+        {
+          "settleCheckout": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+          "merchant": "0x14B1aa000Fa304A8CCB1eBCEa30e7284d936E7aE",
+          "onAllowlist": true
+        },
+        {
+          "settleCheckout": "0x91ABE344F88c312362bB9DE5a1E71B1461971b67",
+          "merchant": "0xfa4686f316171bc65FD5d86F22343A594F0d2b63",
+          "onAllowlist": true
+        }
+      ],
+      "agentTokenBalance": "350000",
+      "agentTokenBalanceTusd8": "0.35"
+    }
+  },
+  "expectations": {
+    "proof settles": true,
+    "over cap refused at per payment cap": true,
+    "budget spent is exactly the one genuine proof payment": true
+  }
+}
