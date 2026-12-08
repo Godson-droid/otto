@@ -16,6 +16,10 @@ export interface Network {
   agentBudget?: Address;
   /** Otto's AgentIdentityRegistry (ERC-8004 shaped agent identities) on this network. */
   identityRegistry?: Address;
+  /** Otto's SessionKeys (scoped session keys, enforced on chain) on this network. */
+  sessionKeys?: Address;
+  /** Otto's PayeeIdentityGate (the fail closed payee check the session seller gate consults) on this network. */
+  payeeGate?: Address;
   /** Only scan events from this block onward on the Activity page. */
   deployBlock?: bigint;
   /** Explorer links only make sense on the real testnet. */
@@ -40,6 +44,12 @@ const all: Record<NetworkKey, Network> = {
     // hosted build working with no dashboard env change. Set
     // NEXT_PUBLIC_IDENTITY_REGISTRY_AEVUM to override it.
     identityRegistry: address(process.env.NEXT_PUBLIC_IDENTITY_REGISTRY_AEVUM) ?? "0x2fFBC0cD1bcB74022cDc5Ee478ECf92547D2033F",
+    // Otto's own session keys and payee gate, deployed for this entry. Same
+    // reasoning as the identity registry above: the addresses are public, the
+    // defaults live here in code, and NEXT_PUBLIC_SESSION_KEYS_AEVUM /
+    // NEXT_PUBLIC_PAYEE_GATE_AEVUM override them.
+    sessionKeys: address(process.env.NEXT_PUBLIC_SESSION_KEYS_AEVUM) ?? "0xf16E620D4372EFf291f179d39f47a91783FFED88",
+    payeeGate: address(process.env.NEXT_PUBLIC_PAYEE_GATE_AEVUM) ?? "0xB5B4726F096245aC75056E7649d72bed5587f763",
     deployBlock: block(process.env.NEXT_PUBLIC_DEPLOY_BLOCK_AEVUM),
     hasExplorer: true,
   },
@@ -51,6 +61,8 @@ const all: Record<NetworkKey, Network> = {
     settle: address(process.env.NEXT_PUBLIC_SETTLE_FORK),
     agentBudget: address(process.env.NEXT_PUBLIC_AGENT_BUDGET_FORK),
     identityRegistry: address(process.env.NEXT_PUBLIC_IDENTITY_REGISTRY_FORK),
+    sessionKeys: address(process.env.NEXT_PUBLIC_SESSION_KEYS_FORK),
+    payeeGate: address(process.env.NEXT_PUBLIC_PAYEE_GATE_FORK),
     deployBlock: block(process.env.NEXT_PUBLIC_DEPLOY_BLOCK_FORK),
     hasExplorer: false,
   },
@@ -62,6 +74,8 @@ const all: Record<NetworkKey, Network> = {
     settle: address(process.env.NEXT_PUBLIC_SETTLE_LOCAL),
     agentBudget: address(process.env.NEXT_PUBLIC_AGENT_BUDGET_LOCAL),
     identityRegistry: address(process.env.NEXT_PUBLIC_IDENTITY_REGISTRY_LOCAL),
+    sessionKeys: address(process.env.NEXT_PUBLIC_SESSION_KEYS_LOCAL),
+    payeeGate: address(process.env.NEXT_PUBLIC_PAYEE_GATE_LOCAL),
     deployBlock: undefined,
     hasExplorer: false,
   },

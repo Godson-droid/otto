@@ -156,6 +156,42 @@ export const agentBudgetAbi = parseAbi([
   "error InvalidExpiry()",
 ]);
 
+/** ABI of contracts/src/SessionKeys.sol (Otto: scoped session keys, enforced on chain). */
+export const sessionKeysAbi = parseAbi([
+  "function token() view returns (address)",
+  "function payeeGate() view returns (address)",
+  "function nextSessionId() view returns (uint256)",
+  "function createSession(address sessionKey, address funder, uint256 perPaymentCap, uint256 totalCap, uint256 expiry, address[] sellers) returns (uint256 sessionId)",
+  "function addSeller(uint256 sessionId, address seller)",
+  "function removeSeller(uint256 sessionId, address seller)",
+  "function revokeSession(uint256 sessionId)",
+  "function sessionOf(uint256 sessionId) view returns ((address owner, address sessionKey, address funder, uint256 perPaymentCap, uint256 totalCap, uint256 spent, uint256 expiry, uint256 nonce, bool revoked))",
+  "function isSellerApproved(uint256 sessionId, address seller) view returns (bool)",
+  "function remaining(uint256 sessionId) view returns (uint256)",
+  "event SessionCreated(uint256 indexed sessionId, address indexed owner, address indexed sessionKey, address funder, uint256 perPaymentCap, uint256 totalCap, uint256 expiry)",
+  "event SellerAdded(uint256 indexed sessionId, address indexed seller)",
+  "event SellerRemoved(uint256 indexed sessionId, address indexed seller)",
+  "event SessionRevoked(uint256 indexed sessionId)",
+  "event SessionPayment(uint256 indexed sessionId, address indexed sessionKey, address indexed seller, address funder, uint256 amount, bytes32 invoiceId, bytes32 quoteHash)",
+  "error SessionNotFound(uint256 sessionId)",
+  "error NotSessionOwner(uint256 sessionId, address caller)",
+  "error SessionRevokedError(uint256 sessionId)",
+  "error SessionExpired(uint256 sessionId, uint256 expiry)",
+  "error SellerNotApproved(address seller)",
+  "error SellerNotRegistered(address seller)",
+  "error PerPaymentCapExceeded(uint256 amount, uint256 perPaymentCap)",
+  "error TotalCapExceeded(uint256 amount, uint256 remaining)",
+  "error IntentMismatch()",
+  "error IntentStale(uint256 deadline)",
+  "error BadNonce(uint256 expected, uint256 given)",
+  "error InvalidSessionSignature()",
+  "error QuotePayerNotSession(address quotedPayer)",
+  "error WrongToken(address settleToken)",
+  "error ZeroAddress()",
+  "error InvalidCaps()",
+  "error InvalidExpiry()",
+]);
+
 /** ABI of contracts/src/Checkout.sol. */
 export const checkoutAbi = parseAbi([
   "function token() view returns (address)",
