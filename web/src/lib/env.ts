@@ -14,6 +14,8 @@ export interface Network {
   settle?: Address;
   /** Otto's AgentBudget (capped agent mandates) on this network. */
   agentBudget?: Address;
+  /** Otto's AgentIdentityRegistry (ERC-8004 shaped agent identities) on this network. */
+  identityRegistry?: Address;
   /** Only scan events from this block onward on the Activity page. */
   deployBlock?: bigint;
   /** Explorer links only make sense on the real testnet. */
@@ -32,6 +34,12 @@ const all: Record<NetworkKey, Network> = {
     checkout: address(process.env.NEXT_PUBLIC_CHECKOUT_AEVUM),
     settle: address(process.env.NEXT_PUBLIC_SETTLE_AEVUM),
     agentBudget: address(process.env.NEXT_PUBLIC_AGENT_BUDGET_AEVUM),
+    // Otto's own identity registry, deployed for this entry. A contract address is
+    // public — it ships in the browser bundle either way — so, like the
+    // WalletConnect project id below, the default lives here in code and keeps the
+    // hosted build working with no dashboard env change. Set
+    // NEXT_PUBLIC_IDENTITY_REGISTRY_AEVUM to override it.
+    identityRegistry: address(process.env.NEXT_PUBLIC_IDENTITY_REGISTRY_AEVUM) ?? "0x2fFBC0cD1bcB74022cDc5Ee478ECf92547D2033F",
     deployBlock: block(process.env.NEXT_PUBLIC_DEPLOY_BLOCK_AEVUM),
     hasExplorer: true,
   },
@@ -42,6 +50,7 @@ const all: Record<NetworkKey, Network> = {
     checkout: address(process.env.NEXT_PUBLIC_CHECKOUT_FORK),
     settle: address(process.env.NEXT_PUBLIC_SETTLE_FORK),
     agentBudget: address(process.env.NEXT_PUBLIC_AGENT_BUDGET_FORK),
+    identityRegistry: address(process.env.NEXT_PUBLIC_IDENTITY_REGISTRY_FORK),
     deployBlock: block(process.env.NEXT_PUBLIC_DEPLOY_BLOCK_FORK),
     hasExplorer: false,
   },
@@ -52,6 +61,7 @@ const all: Record<NetworkKey, Network> = {
     checkout: address(process.env.NEXT_PUBLIC_CHECKOUT_LOCAL),
     settle: address(process.env.NEXT_PUBLIC_SETTLE_LOCAL),
     agentBudget: address(process.env.NEXT_PUBLIC_AGENT_BUDGET_LOCAL),
+    identityRegistry: address(process.env.NEXT_PUBLIC_IDENTITY_REGISTRY_LOCAL),
     deployBlock: undefined,
     hasExplorer: false,
   },

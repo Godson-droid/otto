@@ -1,6 +1,6 @@
 "use client";
 
-import { agentBudgetAbi, getLogsChunked } from "@aevum-kit/aevum";
+import { agentBudgetAbi, getLogsChunked, ottoAgentIdentityRegistryAbi } from "@aevum-kit/aevum";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -190,6 +190,7 @@ export default function BudgetPage() {
           write={write}
           onWrite={runWrite}
           budgetsAddress={budgets!}
+          identityRegistry={net.identityRegistry}
           chainId={appChain.id}
         />
       ))}
@@ -207,6 +208,39 @@ export default function BudgetPage() {
   );
 }
 
+/**
+ * The agent's registered identity, resolved from Otto's AgentIdentityRegistry:
+ * the registry maps the agent wallet to an identity id, and the id to its name.
+ * Renders nothing when the wallet has no identity (or the registry cannot be
+ * read), so an unregistered agent simply shows its address, as before.
+ */
+function AgentIdentity({ registry, agent, chainId }: { registry: Address; agent: Address; chainId: number }) {
+  const idRead = useReadContract({
+    address: registry,
+    abi: ottoAgentIdentityRegistryAbi,
+    functionName: "agentIdOfWallet",
+    args: [agent],
+    chainId,
+    query: { refetchInterval: 30_000 },
+  });
+  const agentId = idRead.data ?? 0n;
+  const nameRead = useReadContract({
+    address: registry,
+    abi: ottoAgentIdentityRegistryAbi,
+    functionName: "nameOf",
+    args: [agentId],
+    chainId,
+    query: { enabled: agentId > 0n },
+  });
+  if (agentId === 0n) return null;
+  return (
+    <span className="fine" style={{ display: "block", marginTop: 2 }}>
+      Registered identity #{agentId.toString()}
+      {nameRead.data ? ` · ${nameRead.data}` : ""}
+    </span>
+  );
+}
+
 function BudgetCard({
   budget: b,
   isOwner,
@@ -217,6 +251,7 @@ function BudgetCard({
   write,
   onWrite,
   budgetsAddress,
+  identityRegistry,
   chainId,
 }: {
   budget: Budget;
@@ -228,6 +263,7 @@ function BudgetCard({
   write: WriteState;
   onWrite: (key: string, done: string, fn: () => Promise<`0x${string}`>) => Promise<void>;
   budgetsAddress: Address;
+  identityRegistry?: Address;
   chainId: number;
 }) {
   const config = useConfig();
@@ -280,7 +316,10 @@ function BudgetCard({
         <dt>Owner</dt>
         <dd className="addr">{b.owner}{isOwner ? " (you)" : ""}</dd>
         <dt>Agent</dt>
-        <dd className="addr">{b.agent}</dd>
+        <dd className="addr">
+          {b.agent}
+          {identityRegistry && <AgentIdentity registry={identityRegistry} agent={b.agent} chainId={chainId} />}
+        </dd>
       </dl>
 
       <div>

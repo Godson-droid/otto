@@ -1,0 +1,77 @@
+{
+  "registry": "0x2fFBC0cD1bcB74022cDc5Ee478ECf92547D2033F",
+  "agentBudget": "0xFD3b97d289c303322e5C3BFcF6Fa34AFFA4151BA",
+  "registrations": [
+    {
+      "name": "agent1",
+      "wallet": "0xE7E60685BAB7024F3b4f2f0a84edb6ff7B8E1cBE",
+      "agentId": "1",
+      "tx": "0xf48d71bb1f6ffc266b211953e6e60c13f054206fc5c29f6fbe3850d86db3457c",
+      "readback": {
+        "owner": "0x3EFe17e855fD3D76EdD06BA87D84a9D5C7D26D9C",
+        "wallet": "0xE7E60685BAB7024F3b4f2f0a84edb6ff7B8E1cBE",
+        "name": "agent1",
+        "tokenURI": "https://github.com/Godson-droid/otto/blob/main/IDENTITY_REGISTRY.md#agent1",
+        "budgetContract": "0xFD3b97d289c303322e5C3BFcF6Fa34AFFA4151BA",
+        "agentIdOfWallet": "1"
+      }
+    },
+    {
+      "name": "agent2",
+      "wallet": "0x6941f9815Ed8bF6221F7De7D266b720E4D69Bb37",
+      "agentId": "2",
+      "tx": "0x33633a8798e9c1499d0a0dc6598b317b38fdb52a3971ee85356efdca2472c998",
+      "readback": {
+        "owner": "0x3EFe17e855fD3D76EdD06BA87D84a9D5C7D26D9C",
+        "wallet": "0x6941f9815Ed8bF6221F7De7D266b720E4D69Bb37",
+        "name": "agent2",
+        "tokenURI": "https://github.com/Godson-droid/otto/blob/main/IDENTITY_REGISTRY.md#agent2",
+        "budgetContract": "0xFD3b97d289c303322e5C3BFcF6Fa34AFFA4151BA",
+        "agentIdOfWallet": "2"
+      }
+    }
+  ],
+  "payees": {
+    "payeeRegistry": "0x1988838d0a4432df9c38f7d4c0e4aea71af28fc8",
+    "payeeGate": "0xb5b4726f096245ac75056e7649d72bed5587f763",
+    "registrations": [
+      {
+        "name": "merchant1",
+        "wallet": "0x14B1aa000Fa304A8CCB1eBCEa30e7284d936E7aE",
+        "settleContract": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+        "payeeId": "1",
+        "tx": "0xb359dc4d9db31ca7f2f0ca91f6efbf07ba677a98b8a8bee53e49decc3e948217",
+        "readback": {
+          "owner": "0x3EFe17e855fD3D76EdD06BA87D84a9D5C7D26D9C",
+          "wallet": "0x14B1aa000Fa304A8CCB1eBCEa30e7284d936E7aE",
+          "name": "merchant1",
+          "tokenURI": "https://github.com/Godson-droid/otto/blob/main/IDENTITY_REGISTRY.md#merchant1",
+          "settleContract": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+          "payeeIdOfWallet": "1",
+          "gateIsRegistered": true
+        }
+      },
+      {
+        "name": "merchant2",
+        "wallet": "0xfa4686f316171bc65FD5d86F22343A594F0d2b63",
+        "settleContract": "0x91ABE344F88c312362bB9DE5a1E71B1461971b67",
+        "payeeId": "2",
+        "tx": "0x09ded7a846e86787c39e3f23c4169cf8373495b6404aea0d8628e7b2af0587a0",
+        "readback": {
+          "owner": "0x3EFe17e855fD3D76EdD06BA87D84a9D5C7D26D9C",
+          "wallet": "0xfa4686f316171bc65FD5d86F22343A594F0d2b63",
+          "name": "merchant2",
+          "tokenURI": "https://github.com/Godson-droid/otto/blob/main/IDENTITY_REGISTRY.md#merchant2",
+          "settleContract": "0x91ABE344F88c312362bB9DE5a1E71B1461971b67",
+          "payeeIdOfWallet": "2",
+          "gateIsRegistered": true
+        }
+      }
+    ],
+    "gateChecks": {
+      "merchant1": true,
+      "merchant2": true,
+      "controlUnregistered": false
+    }
+  }
+}

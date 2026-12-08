@@ -36,6 +36,75 @@ export const identityRegistryAbi = parseAbi([
   "event Registered(uint256 indexed agentId, string agentURI, address indexed owner)",
 ]);
 
+/** ABI of contracts/src/AgentIdentityRegistry.sol (Otto: ERC-8004 shaped agent identities). */
+export const ottoAgentIdentityRegistryAbi = parseAbi([
+  "function nextAgentId() view returns (uint256)",
+  "function register(string name, string agentURI, address agentWallet, address budgetContract) returns (uint256 agentId)",
+  "function ownerOf(uint256 agentId) view returns (address)",
+  "function balanceOf(address owner) view returns (uint256)",
+  "function tokenURI(uint256 agentId) view returns (string)",
+  "function nameOf(uint256 agentId) view returns (string)",
+  "function getAgentWallet(uint256 agentId) view returns (address)",
+  "function budgetContractOf(uint256 agentId) view returns (address)",
+  "function identityOf(uint256 agentId) view returns (address owner, address wallet, address budgetContract, string name, string agentURI)",
+  "function agentIdOfWallet(address wallet) view returns (uint256)",
+  "function setAgentWallet(uint256 agentId, address newWallet)",
+  "function setAgentURI(uint256 agentId, string newURI)",
+  "function setBudgetContract(uint256 agentId, address budgetContract)",
+  "function transferFrom(address from, address to, uint256 agentId)",
+  "event Registered(uint256 indexed agentId, string agentURI, address indexed owner)",
+  "event AgentWalletSet(uint256 indexed agentId, address indexed wallet)",
+  "event AgentURISet(uint256 indexed agentId, string agentURI)",
+  "event BudgetContractSet(uint256 indexed agentId, address indexed budgetContract)",
+  "event Transfer(address indexed from, address indexed to, uint256 indexed agentId)",
+  "error AgentNotFound(uint256 agentId)",
+  "error NotAgentOwner(uint256 agentId, address caller)",
+  "error ZeroAddress()",
+  "error EmptyName()",
+  "error WalletAlreadyRegistered(address wallet)",
+]);
+
+/** ABI of contracts/src/PayeeRegistry.sol (Otto: ERC-8004 shaped payee identities). */
+export const payeeRegistryAbi = parseAbi([
+  "function nextPayeeId() view returns (uint256)",
+  "function register(string name, string payeeURI, address payeeWallet, address settleContract) returns (uint256 payeeId)",
+  "function ownerOf(uint256 payeeId) view returns (address)",
+  "function balanceOf(address owner) view returns (uint256)",
+  "function tokenURI(uint256 payeeId) view returns (string)",
+  "function nameOf(uint256 payeeId) view returns (string)",
+  "function getPayeeWallet(uint256 payeeId) view returns (address)",
+  "function settleContractOf(uint256 payeeId) view returns (address)",
+  "function identityOf(uint256 payeeId) view returns (address owner, address wallet, address settleContract, string name, string payeeURI)",
+  "function payeeIdOfWallet(address wallet) view returns (uint256)",
+  "function setPayeeWallet(uint256 payeeId, address newWallet)",
+  "function setPayeeURI(uint256 payeeId, string newURI)",
+  "function setSettleContract(uint256 payeeId, address settleContract)",
+  "function transferFrom(address from, address to, uint256 payeeId)",
+  "event Registered(uint256 indexed payeeId, string payeeURI, address indexed owner)",
+  "event PayeeWalletSet(uint256 indexed payeeId, address indexed wallet)",
+  "event PayeeURISet(uint256 indexed payeeId, string payeeURI)",
+  "event SettleContractSet(uint256 indexed payeeId, address indexed settleContract)",
+  "event Transfer(address indexed from, address indexed to, uint256 indexed payeeId)",
+  "error PayeeNotFound(uint256 payeeId)",
+  "error NotPayeeOwner(uint256 payeeId, address caller)",
+  "error ZeroAddress()",
+  "error EmptyName()",
+  "error WalletAlreadyRegistered(address wallet)",
+]);
+
+/** ABI of contracts/src/PayeeIdentityGate.sol (Otto: fail closed isRegistered payee gate). */
+export const payeeIdentityGateAbi = parseAbi([
+  "function isRegistered(address payee) view returns (bool)",
+  "function registry() view returns (address)",
+  "function owner() view returns (address)",
+  "function setRegistry(address registry_)",
+  "function transferOwnership(address to)",
+  "event RegistrySet(address indexed registry)",
+  "event OwnershipTransferred(address indexed from, address indexed to)",
+  "error NotGateOwner(address caller)",
+  "error ZeroAddress()",
+]);
+
 /** ABI of contracts/src/SettleCheckout.sol (Otto: merchant signed quotes). */
 export const settleCheckoutAbi = parseAbi([
   "function token() view returns (address)",
