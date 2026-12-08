@@ -24,6 +24,14 @@ the tails of those deployment inputs, not reconstructions.
 | SettleCheckout (merchant one) | 0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf | token tUSD8, merchant one | https://explorer-test.qday.info/address/0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf |
 | SettleCheckout (merchant two) | 0x91ABE344F88c312362bB9DE5a1E71B1461971b67 | token tUSD8, merchant two | https://explorer-test.qday.info/address/0x91ABE344F88c312362bB9DE5a1E71B1461971b67 |
 | AgentBudget | 0xFD3b97d289c303322e5C3BFcF6Fa34AFFA4151BA | token tUSD8 | https://explorer-test.qday.info/address/0xFD3b97d289c303322e5C3BFcF6Fa34AFFA4151BA |
+| DelegatedSessionKeys | 0x74fcfd6f91f821c51076bd8b972b2a0c35491679 | token tUSD8, PayeeIdentityGate | https://explorer-test.qday.info/address/0x74fcfd6f91f821c51076bd8b972b2a0c35491679 |
+
+DelegatedSessionKeys was verified later the same day, by the same route
+and the same pre submission bytecode comparison against its deployment
+transaction (driver: `tools/delegation/verify-explorer.mjs`); the
+submission returned "Pass - Verified" and the read back shows the
+contract name, is_verified true, and the full source. Its full record is
+DELEGATION_EVIDENCE.md.
 
 Every submission returned "Pass - Verified" from the explorer, and each
 contract was re read through the explorer API afterwards: is_verified true,
