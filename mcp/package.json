@@ -1,0 +1,20 @@
+{
+  "name": "otto-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "MCP server for Otto: any agent framework can spend from an Otto budget, enforced on chain by AgentBudget and SettleCheckout.",
+  "bin": { "otto-mcp": "src/server.mjs" },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "trial-setup": "node src/trial-setup.mjs",
+    "trial-quotes": "node src/trial-quotes.mjs",
+    "proof": "node src/proof-client.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.24.0",
+    "viem": "2.57.12"
+  },
+  "engines": { "node": ">=22" }
+}
