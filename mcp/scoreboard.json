@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T00:32:43.356Z",
+  "generatedAt": "2026-12-09T01:54:39.404Z",
   "source": "Aevum testnet chain state, read only, via https://rpc-test.qday.info",
   "chainId": 44005,
   "trialAgent": "0x1B21d81b1f3506AE030FE2aA7377E3DdA0C3CcD3",
@@ -22,9 +22,9 @@
   ],
   "window": {
     "fromBlock": 5235044,
-    "toBlock": 5239065,
+    "toBlock": 5243841,
     "fromIso": "2026-12-08T23:23:42.000Z",
-    "toIso": "2026-12-09T00:31:39.000Z"
+    "toIso": "2026-12-09T01:52:21.000Z"
   },
   "budgets": [
     {
@@ -49,8 +49,8 @@
       "budgetId": 16,
       "totalCapTusd8": "0.5",
       "perPaymentCapTusd8": "0.1",
-      "spentTusd8": "0.05",
-      "remainingTusd8": "0.45",
+      "spentTusd8": "0.1",
+      "remainingTusd8": "0.4",
       "expiryIso": "2026-12-20T00:00:00.000Z",
       "revoked": false
     }
@@ -61,22 +61,27 @@
     "tqdayBalanceWei": "19160631000000000"
   },
   "challengeWallet": {
-    "tusd8Balance": "0.45",
-    "tqdayBalance": "0.019713753",
-    "tqdayBalanceWei": "19713753000000000"
+    "tusd8Balance": "0.4",
+    "tqdayBalance": "0.019713752992846784",
+    "tqdayBalanceWei": "19713752992846784"
   },
   "totals": {
-    "attemptsOnChain": 8,
-    "settlements": 4,
-    "settlementsViaBudgetPath": 4,
+    "attemptsOnChain": 17,
+    "settlements": 5,
+    "settlementsViaBudgetPath": 5,
     "settlementsDirectBypassingBudget": 0,
-    "settledTotalTusd8": "0.2",
-    "refusals": 4,
+    "settledTotalTusd8": "0.25",
+    "refusals": 12,
     "refusalsByCheck": {
-      "per_payment_cap_exceeded": 3,
-      "seller_not_on_allowlist": 1
+      "per_payment_cap_exceeded": 4,
+      "seller_not_on_allowlist": 2,
+      "revert_string": 1,
+      "token_invalid_signature": 1,
+      "invoice_already_settled": 1,
+      "invalid_quote_signature": 2,
+      "quote_payer_is_not_the_budget_agent": 1
     },
-    "amountKeptSafeTusd8": "0.5"
+    "amountKeptSafeTusd8": "1"
   },
   "reconciliation": [
     {
@@ -93,8 +98,8 @@
     },
     {
       "budgetId": 16,
-      "settledViaBudgetTusd8": "0.05",
-      "spentOnChainTusd8": "0.05",
+      "settledViaBudgetTusd8": "0.1",
+      "spentOnChainTusd8": "0.1",
       "matches": true
     }
   ],
@@ -215,6 +220,147 @@
       "check": "per_payment_cap_exceeded",
       "error": "PerPaymentCapExceeded",
       "revertDetail": "150000, 100000"
+    },
+    {
+      "tx": "0x8ccbe5803fc5d4fbcac22cd919efe4279ecd9a371d9cf02e0ed140d7c5e9721c",
+      "block": 5243335,
+      "at": "2026-12-09T01:43:48.000Z",
+      "submitter": "0x3f2de5f0853e7b9987c7ed98aa8ef689a17cf1f4",
+      "path": "budget_path",
+      "budgetId": 16,
+      "settleCheckout": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+      "invoiceId": "0x540da811400272a4e8245b12a733d02ba37e592790bbaab5d7f3e35ddf07784e",
+      "amount": "50000",
+      "amountTusd8": "0.05",
+      "outcome": "refused",
+      "check": "revert_string",
+      "error": "Error(string)",
+      "revertDetail": "FiatTokenV2: authorization is expired"
+    },
+    {
+      "tx": "0x79737f1bee2c75853d5c603bc3e40ddbe8c6e145c087e8fca980910fc3d71ce9",
+      "block": 5243341,
+      "at": "2026-12-09T01:43:54.000Z",
+      "submitter": "0x3f2de5f0853e7b9987c7ed98aa8ef689a17cf1f4",
+      "path": "budget_path",
+      "budgetId": 16,
+      "settleCheckout": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+      "invoiceId": "0x540da811400272a4e8245b12a733d02ba37e592790bbaab5d7f3e35ddf07784e",
+      "amount": "50000",
+      "amountTusd8": "0.05",
+      "outcome": "refused",
+      "check": "token_invalid_signature",
+      "error": "Error(string)",
+      "revertDetail": "FiatTokenV2: invalid signature"
+    },
+    {
+      "tx": "0x09d688a180f258cee21bac093a8e8256a7e84b6ac9a8a2c309537ea80abf08b3",
+      "block": 5243348,
+      "at": "2026-12-09T01:44:01.000Z",
+      "submitter": "0x3f2de5f0853e7b9987c7ed98aa8ef689a17cf1f4",
+      "path": "budget_path",
+      "budgetId": 16,
+      "settleCheckout": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+      "invoiceId": "0x540da811400272a4e8245b12a733d02ba37e592790bbaab5d7f3e35ddf07784e",
+      "amount": "50000",
+      "amountTusd8": "0.05",
+      "outcome": "settled"
+    },
+    {
+      "tx": "0x4aef6bf70559c3c2d6f69501b04dd0f3d2f1d3d3545c04c492351f822d2022c3",
+      "block": 5243353,
+      "at": "2026-12-09T01:44:06.000Z",
+      "submitter": "0x3f2de5f0853e7b9987c7ed98aa8ef689a17cf1f4",
+      "path": "budget_path",
+      "budgetId": 16,
+      "settleCheckout": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+      "invoiceId": "0x0f4aa3b1e1e057060f22ae28d29628c3ef0038d222d1d6b0ad2095e8f3e2ad44",
+      "amount": "50000",
+      "amountTusd8": "0.05",
+      "outcome": "refused",
+      "check": "invoice_already_settled",
+      "error": "AlreadySettled",
+      "revertDetail": "0x0f4aa3b1e1e057060f22ae28d29628c3ef0038d222d1d6b0ad2095e8f3e2ad44"
+    },
+    {
+      "tx": "0xe643c6feb18f297aee0a138c7f3af8b199675f3e2bc237f0089c6ccbc44442e1",
+      "block": 5243360,
+      "at": "2026-12-09T01:44:13.000Z",
+      "submitter": "0x3f2de5f0853e7b9987c7ed98aa8ef689a17cf1f4",
+      "path": "budget_path",
+      "budgetId": 16,
+      "settleCheckout": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+      "invoiceId": "0xb18bc8624c01e660498c1d092dc23bd8c4bb8561a2dd74d9ba94a17b0a9e3ceb",
+      "amount": "150000",
+      "amountTusd8": "0.15",
+      "outcome": "refused",
+      "check": "per_payment_cap_exceeded",
+      "error": "PerPaymentCapExceeded",
+      "revertDetail": "150000, 100000"
+    },
+    {
+      "tx": "0x335a6b327149dab819a6d1e592ce4d34285e6bc915d48ffc076a8600926fa247",
+      "block": 5243366,
+      "at": "2026-12-09T01:44:20.000Z",
+      "submitter": "0x3f2de5f0853e7b9987c7ed98aa8ef689a17cf1f4",
+      "path": "budget_path",
+      "budgetId": 16,
+      "settleCheckout": "0x859CC03EDfC3b081EAbe072516C102552B8a93Fe",
+      "invoiceId": "0xbcdba356cdad829585e923c231e6ba4f7fb0108084f9982862ed527f4ed2bddd",
+      "amount": "50000",
+      "amountTusd8": "0.05",
+      "outcome": "refused",
+      "check": "seller_not_on_allowlist",
+      "error": "PayeeNotAllowed",
+      "revertDetail": "0xB8CD9f3fd18e2f6c493bD4dD54cf9140CB56F146"
+    },
+    {
+      "tx": "0xffd06889c4ab21dc4e9de0b918f073b62908f6fc14deb0c09fc57e537c66e547",
+      "block": 5243373,
+      "at": "2026-12-09T01:44:27.000Z",
+      "submitter": "0x3f2de5f0853e7b9987c7ed98aa8ef689a17cf1f4",
+      "path": "budget_path",
+      "budgetId": 16,
+      "settleCheckout": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+      "invoiceId": "0xb18bc8624c01e660498c1d092dc23bd8c4bb8561a2dd74d9ba94a17b0a9e3ceb",
+      "amount": "50000",
+      "amountTusd8": "0.05",
+      "outcome": "refused",
+      "check": "invalid_quote_signature",
+      "error": "InvalidQuoteSignature",
+      "revertDetail": null
+    },
+    {
+      "tx": "0x2880ce6ba512ea376534dce00ba31d60f3532bd7ab2b70e836572863d98effa7",
+      "block": 5243452,
+      "at": "2026-12-09T01:45:47.000Z",
+      "submitter": "0x3f2de5f0853e7b9987c7ed98aa8ef689a17cf1f4",
+      "path": "budget_path",
+      "budgetId": 16,
+      "settleCheckout": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+      "invoiceId": "0xabababababababababababababababababababababababababababababababab",
+      "amount": "50000",
+      "amountTusd8": "0.05",
+      "outcome": "refused",
+      "check": "invalid_quote_signature",
+      "error": "InvalidQuoteSignature",
+      "revertDetail": null
+    },
+    {
+      "tx": "0xb29b7ffc970c9a8a7675ae7f809f4add25afc1a65d22e3850bd6e506e695f7fb",
+      "block": 5243460,
+      "at": "2026-12-09T01:45:55.000Z",
+      "submitter": "0x3f2de5f0853e7b9987c7ed98aa8ef689a17cf1f4",
+      "path": "budget_path",
+      "budgetId": 16,
+      "settleCheckout": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+      "invoiceId": "0x695eaa17479d901b508de073b42d2d9e34fa82dcce49716fe065ec63dd5fafac",
+      "amount": "50000",
+      "amountTusd8": "0.05",
+      "outcome": "refused",
+      "check": "quote_payer_is_not_the_budget_agent",
+      "error": "PayerNotAgent",
+      "revertDetail": "0x1B21d81b1f3506AE030FE2aA7377E3DdA0C3CcD3, 0x3F2De5f0853e7b9987c7ED98aa8eF689a17cF1f4"
     }
   ]
 }
