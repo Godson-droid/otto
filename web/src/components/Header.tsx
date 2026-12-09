@@ -98,7 +98,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <button type="button" className="icon-btn" onClick={toggle} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>
             {theme === "dark" ? <SunIcon /> : <MoonIcon />}
           </button>
-          <a className="cluster" style={{ gap: 6, color: "var(--text-secondary)" }} href={faucetUrl} target="_blank" rel="noreferrer" title="Get testnet funds from the faucet">
+          <a className="btn secondary" href={faucetUrl} target="_blank" rel="noreferrer" title="Get testnet funds from the faucet">
             <DropletIcon /> Faucet
           </a>
           <ConnectButton chainStatus="icon" showBalance={false} accountStatus="address" />
