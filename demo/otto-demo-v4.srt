@@ -1,0 +1,111 @@
+1
+00:00:00,000 --> 00:00:03,963
+Freelancers and small merchants are starting to bill in stablecoins.
+
+2
+00:00:03,963 --> 00:00:13,870
+But the checkout most teams build on has a dangerous flaw: anyone can pay any amount on any order, and the order is marked paid.
+
+3
+00:00:13,870 --> 00:00:17,040
+Otto fixes that, live on the Aevum testnet.
+
+4
+00:00:17,640 --> 00:00:26,202
+Every Otto bill is a signed quote: the invoice, the buyer's address, the exact amount and an expiry, signed by the seller.
+
+5
+00:00:26,202 --> 00:00:32,040
+The contract checks all four before a single coin moves, and anything else is rejected.
+
+6
+00:00:32,640 --> 00:00:38,775
+A payment request is one signed link or scan code, and its amount cannot be changed.
+
+7
+00:00:38,775 --> 00:00:48,360
+The buyer needs no gas token: they sign an authorisation on the token itself, a relayer sends it, and the contract records the exact amount.
+
+8
+00:00:48,960 --> 00:00:58,914
+An AI agent can pay inside strict limits: a total cap, a cap per payment, an approved payee list and an expiry, revocable at any moment.
+
+9
+00:00:58,914 --> 00:01:05,040
+When one payment broke the per payment cap, the chain itself refused it, and nothing settled.
+
+10
+00:01:05,640 --> 00:01:13,080
+A session key goes narrower: its own seller list, caps and expiry, enforced on every payment, revocable instantly.
+
+11
+00:01:13,080 --> 00:01:22,173
+Every payment also asks the identity gate whether the seller is registered, and if the gate cannot answer, the answer is no.
+
+12
+00:01:22,173 --> 00:01:27,960
+A smart account pays through the platform bundler, approval and payment in one operation.
+
+13
+00:01:28,560 --> 00:01:33,406
+The home page opens with the record itself, read from the chain.
+
+14
+00:01:33,406 --> 00:01:49,560
+Two thousand one hundred and forty seven settlements, forty one point four four eight one four three tUSD8, and two hundred and twenty four refusals, every figure read from the contracts' own records and from replays of the refused transactions.
+
+15
+00:01:50,160 --> 00:01:51,639
+Delegation subdivides the leash.
+
+16
+00:01:51,639 --> 00:02:00,885
+A session hands a narrower copy of itself to a child, and the child to a grandchild, and every descendant's spend counts against the root.
+
+17
+00:02:00,885 --> 00:02:11,240
+On this page a child paid, the owner tightened its cap live and the same payment was refused, then the root was revoked and the whole tree died.
+
+18
+00:02:11,840 --> 00:02:25,550
+Budget sixteen turns the trial into an open challenge: a dedicated agent funded with exactly half a tUSD8, its key published on purpose, capped at nought point one per payment and nought point five in total.
+
+19
+00:02:25,550 --> 00:02:30,120
+Anyone may try to break it, by any route through the contracts.
+
+20
+00:02:30,720 --> 00:02:37,718
+The first attack round has already run: nine transactions straight at the contract from the published key.
+
+21
+00:02:37,718 --> 00:02:44,305
+One genuine bill settled; eight attacks were refused, each by the check it was aimed at.
+
+22
+00:02:44,305 --> 00:02:50,480
+Across both budgets the feed counts seventeen attempts, twelve refusals, and one tUSD8 kept safe.
+
+23
+00:02:51,080 --> 00:02:54,058
+You can ask the contract yourself, with no wallet.
+
+24
+00:02:54,058 --> 00:02:58,691
+Pick an attack, and the page replays a real recorded call as a reading.
+
+25
+00:02:58,691 --> 00:03:05,640
+We offered nought point one five against a cap of nought point one, and the contract answered: per payment cap exceeded.
+
+26
+00:03:06,240 --> 00:03:18,743
+Otto is open source: two hundred and eighty five tests, one hundred and eight adversarial cases with none paid wrongly, and one command that re reads the whole record from chain.
+
+27
+00:03:18,743 --> 00:03:19,147
+Otto.
+
+28
+00:03:19,147 --> 00:03:20,760
+Exact bills, paid exactly.
