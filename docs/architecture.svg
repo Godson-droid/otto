@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 800" width="1560" height="800" font-family="'Noto Sans','DejaVu Sans',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2456a6"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1560" height="800" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="30" y="48" font-size="27" font-weight="700" fill="#0f172a">Otto: how a bill gets paid</text>
+  <text x="30" y="76" font-size="16" fill="#475569">Money moves only along the settled path. Every other path meets a named check.</text>
+
+  <!-- Owner -->
+  <rect x="30" y="104" width="270" height="118" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="46" y="136" font-size="20" font-weight="700" fill="#0f172a">Owner</text>
+  <text x="46" y="162" font-size="15.5" fill="#334155">Creates and funds budgets,</text>
+  <text x="46" y="184" font-size="15.5" fill="#334155">sets the caps, and can</text>
+  <text x="46" y="206" font-size="15.5" fill="#334155">revoke at any moment.</text>
+
+  <!-- Owner to AgentBudget -->
+  <path d="M300,163 H712 V292" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="330" y="146" font-size="14" fill="#475569">grants the mandate</text>
+
+  <!-- Identity layer band -->
+  <rect x="835" y="100" width="650" height="148" rx="12" fill="#eef4fb" stroke="#2456a6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="855" y="126" font-size="12.5" font-weight="700" letter-spacing="2" fill="#2456a6">THE IDENTITY LAYER</text>
+  <rect x="855" y="140" width="300" height="96" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="869" y="164" font-size="16" font-weight="700" fill="#0f172a">AgentIdentityRegistry</text>
+  <text x="869" y="184" font-size="16" font-weight="700" fill="#0f172a">PayeeRegistry</text>
+  <text x="869" y="206" font-size="13.5" fill="#334155">On chain identities for agents</text>
+  <text x="869" y="224" font-size="13.5" fill="#334155">and sellers, in the ERC 8004 shape.</text>
+  <rect x="1170" y="140" width="295" height="96" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="1184" y="166" font-size="16" font-weight="700" fill="#0f172a">PayeeIdentityGate</text>
+  <text x="1184" y="190" font-size="13.5" fill="#334155">The lookup payment flows gate</text>
+  <text x="1184" y="208" font-size="13.5" fill="#334155">on. Fails closed: any doubt</text>
+  <text x="1184" y="226" font-size="13.5" fill="#334155">answers no.</text>
+
+  <!-- Identity layer consulted by the checkout -->
+  <path d="M1030,248 V292" fill="none" stroke="#2456a6" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrowAccent)"/>
+  <text x="1014" y="278" font-size="14" fill="#475569" text-anchor="end">consulted before a payment settles</text>
+
+  <!-- Main flow row -->
+  <!-- Seller -->
+  <rect x="30" y="300" width="215" height="170" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="46" y="340" font-size="19" font-weight="700" fill="#0f172a">Seller (merchant)</text>
+  <text x="46" y="366" font-size="15" fill="#334155">Signs the bill: a quote</text>
+  <text x="46" y="386" font-size="15" fill="#334155">naming invoice, payer,</text>
+  <text x="46" y="406" font-size="15" fill="#334155">amount and expiry.</text>
+  <text x="46" y="426" font-size="15" fill="#334155">Gets paid exactly the</text>
+  <text x="46" y="446" font-size="15" fill="#334155">quoted amount.</text>
+
+  <!-- Agent -->
+  <rect x="300" y="300" width="225" height="170" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="316" y="340" font-size="19" font-weight="700" fill="#0f172a">Agent</text>
+  <text x="316" y="366" font-size="15" fill="#334155">Holds a budget from the</text>
+  <text x="316" y="386" font-size="15" fill="#334155">owner. Signs EIP 3009</text>
+  <text x="316" y="406" font-size="15" fill="#334155">authorisations for bills</text>
+  <text x="316" y="426" font-size="15" fill="#334155">it must pay. Can also work</text>
+  <text x="316" y="446" font-size="15" fill="#334155">through session keys.</text>
+
+  <!-- AgentBudget -->
+  <rect x="580" y="300" width="265" height="170" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="596" y="340" font-size="19" font-weight="700" fill="#0f172a">AgentBudget, the leash</text>
+  <text x="596" y="366" font-size="15" fill="#334155">Per payment cap and total cap.</text>
+  <text x="596" y="386" font-size="15" fill="#334155">Seller allowlist and expiry.</text>
+  <text x="596" y="406" font-size="15" fill="#334155">Revocation at any moment.</text>
+  <text x="596" y="426" font-size="15" fill="#334155">Every limit is checked</text>
+  <text x="596" y="446" font-size="15" fill="#334155">before any coin moves.</text>
+
+  <!-- SettleCheckout -->
+  <rect x="900" y="300" width="265" height="170" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="916" y="340" font-size="19" font-weight="700" fill="#0f172a">SettleCheckout</text>
+  <text x="916" y="366" font-size="15" fill="#334155">Verifies the seller signed</text>
+  <text x="916" y="386" font-size="15" fill="#334155">quote and the agent</text>
+  <text x="916" y="406" font-size="15" fill="#334155">authorisation. Settles</text>
+  <text x="916" y="426" font-size="15" fill="#334155">exactly the quoted amount</text>
+  <text x="916" y="446" font-size="15" fill="#334155">and records the settlement.</text>
+
+  <!-- tUSD8 -->
+  <rect x="1220" y="300" width="265" height="170" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="1236" y="340" font-size="19" font-weight="700" fill="#0f172a">tUSD8</text>
+  <text x="1236" y="362" font-size="15" fill="#334155">The token under the</text>
+  <text x="1236" y="381" font-size="15" fill="#334155">settlement. The call</text>
+  <text x="1236" y="400" font-size="14" fill="#334155">transferWithAuthorization</text>
+  <text x="1236" y="419" font-size="15" fill="#334155">moves the money. Its nonce</text>
+  <text x="1236" y="438" font-size="15" fill="#334155">is the bill itself, so no</text>
+  <text x="1236" y="457" font-size="15" fill="#334155">bill can be paid twice.</text>
+
+  <!-- Main flow arrows -->
+  <path d="M245,385 H292" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="210" y="357" width="102" height="24" fill="#ffffff"/>
+  <text x="266" y="372" font-size="13.5" fill="#475569" text-anchor="middle">signs the bill</text>
+  <path d="M525,385 H572" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="504" y="357" width="88" height="24" fill="#ffffff"/>
+  <text x="550" y="372" font-size="13.5" fill="#475569" text-anchor="middle">asks to pay</text>
+  <path d="M845,385 H892" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="823" y="357" width="90" height="24" fill="#ffffff"/>
+  <text x="868" y="372" font-size="13.5" fill="#475569" text-anchor="middle">checks pass</text>
+  <path d="M1165,385 H1212" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="1159" y="357" width="62" height="24" fill="#ffffff"/>
+  <text x="1190" y="372" font-size="13.5" fill="#475569" text-anchor="middle">settles</text>
+
+  <!-- Agent to sessions -->
+  <path d="M412,470 V532" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="424" y="508" font-size="13.5" fill="#475569">narrower authority</text>
+
+  <!-- Sessions -->
+  <rect x="300" y="540" width="225" height="170" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="316" y="568" font-size="16.5" font-weight="700" fill="#0f172a">SessionKeys and</text>
+  <text x="316" y="590" font-size="16.5" font-weight="700" fill="#0f172a">DelegatedSessionKeys</text>
+  <text x="316" y="614" font-size="14.5" fill="#334155">Sessions carry their own</text>
+  <text x="316" y="633" font-size="14.5" fill="#334155">seller list, caps, expiry.</text>
+  <text x="316" y="652" font-size="14.5" fill="#334155">Delegation only narrows.</text>
+  <text x="316" y="671" font-size="14.5" fill="#334155">Revoking a parent stops</text>
+  <text x="316" y="690" font-size="14.5" fill="#334155">the whole tree below it.</text>
+
+  <!-- Refusal path -->
+  <path d="M712,470 V532" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <rect x="580" y="540" width="265" height="170" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <path d="M592,558 L604,570 M604,558 L592,570" stroke="#2456a6" stroke-width="2.5" fill="none"/>
+  <text x="616" y="570" font-size="16.5" font-weight="700" fill="#0f172a">Stopped at the budget</text>
+  <text x="596" y="602" font-size="15" fill="#334155">PerPaymentCapExceeded</text>
+  <text x="596" y="624" font-size="15" fill="#334155">PayeeNotAllowed</text>
+  <text x="596" y="646" font-size="15" fill="#334155">TotalBudgetExceeded</text>
+  <text x="596" y="674" font-size="14" fill="#475569">One failed check reverts the</text>
+  <text x="596" y="692" font-size="14" fill="#475569">whole payment. Nothing moves.</text>
+
+  <!-- Money return path -->
+  <path d="M1352,470 V768 H137 V478" fill="none" stroke="#2456a6" stroke-width="2.5" marker-end="url(#arrowAccent)"/>
+  <text x="745" y="750" font-size="14.5" fill="#2456a6" text-anchor="middle">the token moves the exact quoted amount from the agent to the seller</text>
+</svg>
