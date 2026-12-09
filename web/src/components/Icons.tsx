@@ -41,6 +41,9 @@ export const CopyIcon = () => (
 export const ShieldIcon = () => (
   <svg {...nav}><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z" /><path d="m9 11.5 2 2 4-4" /></svg>
 );
+export const TreeIcon = () => (
+  <svg {...nav}><rect x="9" y="2.5" width="6" height="6" rx="1.5" /><rect x="2.5" y="15.5" width="6" height="6" rx="1.5" /><rect x="15.5" y="15.5" width="6" height="6" rx="1.5" /><path d="M12 8.5v3.5M5.5 15.5v-1.75A1.75 1.75 0 0 1 7.25 12h9.5a1.75 1.75 0 0 1 1.75 1.75v1.75M12 12v.01" /></svg>
+);
 
 export const GitHubIcon = ({ size = 18 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
