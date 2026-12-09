@@ -5,10 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useAccount } from "wagmi";
-import { networks, repoUrl } from "@/lib/env";
+import { faucetUrl, networks, repoUrl } from "@/lib/env";
 import { useNetwork } from "@/lib/network";
 import { useTheme } from "@/lib/theme";
-import { BotIcon, GitHubIcon, HomeIcon, MoonIcon, RequestIcon, SendIcon, ShieldIcon, StoryIcon, SunIcon, TargetIcon, TreeIcon } from "./Icons";
+import { BotIcon, DropletIcon, GitHubIcon, HomeIcon, MoonIcon, RequestIcon, SendIcon, ShieldIcon, StoryIcon, SunIcon, TargetIcon, TreeIcon } from "./Icons";
 
 const links = [
   { href: "/", label: "Home", icon: <HomeIcon /> },
@@ -98,6 +98,9 @@ export function Shell({ children }: { children: ReactNode }) {
           <button type="button" className="icon-btn" onClick={toggle} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>
             {theme === "dark" ? <SunIcon /> : <MoonIcon />}
           </button>
+          <a className="cluster" style={{ gap: 6, color: "var(--text-secondary)" }} href={faucetUrl} target="_blank" rel="noreferrer" title="Get testnet funds from the faucet">
+            <DropletIcon /> Faucet
+          </a>
           <ConnectButton chainStatus="icon" showBalance={false} accountStatus="address" />
         </header>
 

@@ -126,3 +126,6 @@ export const walletConnectProjectId =
 
 /** Where the "Source" links and the clone command on the Docs page point. Override it for a fork or a preview deploy. */
 export const repoUrl = (process.env.NEXT_PUBLIC_REPO_URL?.trim() || "https://github.com/Godson-droid/otto").replace(/\.git$|\/+$/g, "");
+
+/** The QDay testnet faucet, where an empty wallet gets its first testnet coins. Override it for a fork or a preview deploy. */
+export const faucetUrl = (process.env.NEXT_PUBLIC_FAUCET_URL?.trim() || "https://faucet.qday.info/en").replace(/\/+$/g, "");

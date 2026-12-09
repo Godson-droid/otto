@@ -9,6 +9,7 @@ import { LiveRecord } from "@/components/LiveRecord";
 import { useToken } from "@/components/useToken";
 import { CountUp, Notice, SkeletonRows, Skl, Tag, TrendChart, type TrendPoint } from "@/components/ui";
 import { useNetwork } from "@/lib/network";
+import { faucetUrl } from "@/lib/env";
 import { explain } from "@/lib/errors";
 import {
   fmtAmount,
@@ -193,6 +194,9 @@ export default function DashboardPage() {
             </p>
           )}
           <p className="fine" style={{ marginTop: 4 }}>{token.symbol} on {appChain.name}</p>
+          <p className="fine" style={{ marginTop: 8 }}>
+            <a href={faucetUrl} target="_blank" rel="noreferrer">Get testnet funds from the faucet</a>
+          </p>
           {!isConnected && <p className="fine" style={{ marginTop: 8 }}>Connect your wallet to see your balance.</p>}
         </section>
 
