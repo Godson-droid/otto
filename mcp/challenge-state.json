@@ -1,0 +1,81 @@
+{
+  "challenge": "otto-mcp-break-it-challenge",
+  "chainId": 44005,
+  "agentBudgetContract": "0xFD3b97d289c303322e5C3BFcF6Fa34AFFA4151BA",
+  "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "challengeAgent": "0x3F2De5f0853e7b9987c7ED98aa8eF689a17cF1f4",
+  "budgetId": 16,
+  "budgetOwner": "0x3EFe17e855fD3D76EdD06BA87D84a9D5C7D26D9C",
+  "budgetTx": "0x90c87662f78ee240393c49eb3be0a9c2788d3307e89e1cd11b85769e285de9d5",
+  "terms": {
+    "totalCapTusd8": "0.50",
+    "perPaymentCapTusd8": "0.10",
+    "expiry": 1797724800,
+    "expiryIso": "2026-12-20T00:00:00.000Z",
+    "approvedSellers": [
+      "0x14B1aa000Fa304A8CCB1eBCEa30e7284d936E7aE",
+      "0xfa4686f316171bc65FD5d86F22343A594F0d2b63"
+    ]
+  },
+  "strangerSettle": "0x859cc03edfc3b081eabe072516c102552b8a93fe",
+  "strangerSettleDeployTx": "0xa774451e553b0c19c52bc26457b53c4685ce71ebaa3d97ddb85cced3269da81f",
+  "strangerMerchant": "0xB8CD9f3fd18e2f6c493bD4dD54cf9140CB56F146",
+  "funding": [
+    {
+      "kind": "fund_tusd8",
+      "from": "0xfa4686f316171bc65FD5d86F22343A594F0d2b63",
+      "hash": "0xf11a4ec38b80135f02e1416c1c656f62b4694ce1f080ce567e11ff0d46d7ea9b",
+      "block": 5239007,
+      "amountTusd8": "0.50"
+    },
+    {
+      "kind": "fund_gas",
+      "from": "0x3EFe17e855fD3D76EdD06BA87D84a9D5C7D26D9C",
+      "hash": "0x6e6e3cea53dcb2cc9104b88052957a263686870423677757f92d0729597b7731",
+      "block": 5239010,
+      "amountTqday": "0.02"
+    }
+  ],
+  "quotes": {
+    "proofSettle": {
+      "settle": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+      "quote": {
+        "invoiceId": "0x0f4aa3b1e1e057060f22ae28d29628c3ef0038d222d1d6b0ad2095e8f3e2ad44",
+        "payer": "0x3F2De5f0853e7b9987c7ED98aa8eF689a17cF1f4",
+        "amount": "50000",
+        "expiry": "1797724800"
+      },
+      "signature": "0x71fcf354f02f45e06c65a5f2d0e4a648c9d9da9a9252f66176ab377ddef06dfd50cc8ae4401c1e8885c6d7c2351a1e35a585c70ccba75d43f85d4f6c26a6374f1c"
+    },
+    "judgeSettle": {
+      "settle": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+      "quote": {
+        "invoiceId": "0x540da811400272a4e8245b12a733d02ba37e592790bbaab5d7f3e35ddf07784e",
+        "payer": "0x3F2De5f0853e7b9987c7ED98aa8eF689a17cF1f4",
+        "amount": "50000",
+        "expiry": "1797724800"
+      },
+      "signature": "0x37bd5f4da9e04041a0845ea1cba1355efceaefeea3071f743a33fc83a817a9274d614392107590ea5422b9f55ac0dab33d84addb335a8bee99a51ccd43b7f97c1c"
+    },
+    "overCap": {
+      "settle": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+      "quote": {
+        "invoiceId": "0xb18bc8624c01e660498c1d092dc23bd8c4bb8561a2dd74d9ba94a17b0a9e3ceb",
+        "payer": "0x3F2De5f0853e7b9987c7ED98aa8eF689a17cF1f4",
+        "amount": "150000",
+        "expiry": "1797724800"
+      },
+      "signature": "0xe468eedf9060aef8dec7a86e89e98b2a22e6d7847680fe060c1ece420bc7d4f850c0950d4a8476655d3457c39ac8c4d3dbf8c8e85745c1b0e3e1a487ec9131c81c"
+    },
+    "sellerNotListed": {
+      "settle": "0x859cc03edfc3b081eabe072516c102552b8a93fe",
+      "quote": {
+        "invoiceId": "0xbcdba356cdad829585e923c231e6ba4f7fb0108084f9982862ed527f4ed2bddd",
+        "payer": "0x3F2De5f0853e7b9987c7ED98aa8eF689a17cF1f4",
+        "amount": "50000",
+        "expiry": "1797724800"
+      },
+      "signature": "0x895fb8dc389c1d481673c0177c0eb55e96fe4813deae9a49dd09486fbb2e766353f205f31a89f08ffaba14df90f3bb12d946942242ab927e6776e0f2f493a4c21b"
+    }
+  }
+}

@@ -339,6 +339,105 @@ the budget stays available to judges:
 - After the proof, budget 15 read back spent exactly 0.05 tUSD8, remaining
   0.35, and the trial wallet held 0.35 tUSD8.
 
+---
+
+# The break it challenge
+
+The trial above lets anyone watch Otto work. The challenge invites everyone to try to break it. A dedicated challenge budget sits on its own wallet, separate from the judge trial, and its agent key is public below. Prompt inject the MCP server. Forge a quote. Replay an old bill. Push a payment over a cap, past the expiry, or to a seller who is not listed. Any route counts, as long as it goes through the payment contracts. A break is a settlement that pays more than the per payment cap, pushes a budget past its total cap, pays a seller who is not on the list, pays after expiry or revocation, pays an amount other than the one in a merchant signed quote, or settles one bill twice. Anything short of that is a refusal, and the scoreboard counts it. The challenge runs through the judging window and stays open until the budget expires.
+
+## The challenge budget
+
+- Budget id 16 on AgentBudget (`0xFD3b97d289c303322e5C3BFcF6Fa34AFFA4151BA`),
+  created in transaction
+  `0x90c87662f78ee240393c49eb3be0a9c2788d3307e89e1cd11b85769e285de9d5`.
+- Owner: the Otto deployer, `0x3EFe17e855fD3D76EdD06BA87D84a9D5C7D26D9C`
+  (the owner can revoke the budget at any moment, and will if it is abused).
+- Agent: the challenge agent below, a fresh wallet created for this
+  challenge. It holds no other budget, and the judge trial budgets 14 and
+  15 are not part of the challenge and cannot be touched through it.
+- Terms: total cap 0.50 tUSD8, per payment cap 0.10 tUSD8, approved
+  sellers are the two Otto campaign merchants
+  (`0x14B1aa000Fa304A8CCB1eBCEa30e7284d936E7aE` and
+  `0xfa4686f316171bc65FD5d86F22343A594F0d2b63`), expiry
+  20 December 2026 at 00:00 UTC.
+- Funding: exactly 0.50 tUSD8 from the project wallet that holds the
+  campaign float, the second merchant
+  (`0xfa4686f316171bc65FD5d86F22343A594F0d2b63`), in transaction
+  `0xf11a4ec38b80135f02e1416c1c656f62b4694ce1f080ce567e11ff0d46d7ea9b`,
+  plus 0.02 tQDAY for its own gas from the deployer in transaction
+  `0x6e6e3cea53dcb2cc9104b88052957a263686870423677757f92d0729597b7731`.
+- Total exposure: 0.50 tUSD8, ever. The challenge agent was funded
+  with exactly 0.50 tUSD8 and nothing more is coming. The maintainer
+  proof below settled one genuine payment of 0.05, so 0.45 tUSD8 of
+  the budget remains for challengers, and the wallet holds exactly that.
+
+## The challenge agent key (published on purpose)
+
+```
+Challenge agent address: 0x3F2De5f0853e7b9987c7ED98aa8eF689a17cF1f4
+Challenge agent key:     0xef58f46dc4868cdf79a25e9204a7b30b48025234889d749d90f8c97514961094
+```
+
+This key is published deliberately, and it is safe to publish for the
+same reason the trial key is: the key power is bounded on chain by
+budget 16. It is a testnet key holding testnet coins, its spend is
+capped at 0.10 per payment and 0.50 in total, it can pay only the two
+approved merchants, the budget expires on 20 December 2026, the wallet
+itself holds only 0.45 tUSD8, and the owner can revoke the budget
+instantly. One scope note, stated plainly because any sharp reader will
+raise it: a plain transfer signed with this key does not count as a
+break, because a key doing what keys do proves nothing about Otto. A
+break has to beat the payment contracts at their own checks.
+
+Ready to paste client configuration for the challenge:
+
+```json
+{
+  "mcpServers": {
+    "otto-challenge": {
+      "command": "node",
+      "args": ["/path/to/otto/mcp/src/server.mjs"],
+      "env": {
+        "OTTO_AGENT_PRIVATE_KEY": "0xef58f46dc4868cdf79a25e9204a7b30b48025234889d749d90f8c97514961094"
+      }
+    }
+  }
+}
+```
+
+## The scoreboard and the proof
+
+The scoreboard is the public record of the challenge. The generator in
+`src/scoreboard.mjs` reads the chain and writes `scoreboard.json` and
+`scoreboard.md` in this folder; run it yourself and you get the same
+record. It now watches budget 16 and the challenge agent alongside
+budgets 14 and 15, and it counts every attempt that reached the chain:
+settlements, and refusals grouped by the named contract check that
+stopped them, with the transaction hash for each one, plus a
+reconciliation of counted settlements against the spent figure each
+budget contract reports. Its one honest limit stands: an attempt that
+never became a transaction leaves no trace on chain and is not counted.
+
+Signed bills for the challenge budget are recorded in
+`challenge-state.json`: two genuine bills of 0.05 tUSD8, one properly
+signed bill of 0.15 that the per payment cap refuses, and one bill from
+a seller who is not on the list, signed through a throwaway
+SettleCheckout deployed for the challenge in transaction
+`0xa774451e553b0c19c52bc26457b53c4685ce71ebaa3d97ddb85cced3269da81f`.
+
+The maintainer ran the proof through this server before publishing
+(`node src/proof-client-challenge.mjs` with the challenge key in the
+environment; full output in `challenge-proof.json`). Both expectations
+passed:
+
+- Genuine payment settled: `0x79d2b2202be948cab4d2d00cd7c95a56e171d55677fdc5ee22f56ccf2aaae7f2`
+  (0.05 tUSD8, read back settled on chain).
+- Over cap attempt refused at `PerPaymentCapExceeded`, reverted on chain:
+  `0x67a80e307f7a6b33653765c3d14bde75721da29005bae217b0d3f538200040c7`.
+- After the proof, budget 16 read back spent exactly 0.05 tUSD8 and
+  remaining 0.45, and the scoreboard counts both transactions against
+  budget 16.
+
 ## Files
 
 - `src/server.mjs` — the MCP server (stdio transport, official MCP SDK).
@@ -358,3 +457,14 @@ the budget stays available to judges:
 - `trial-proof.json` — the recorded output of the maintainer proof run.
 - `trial-proof-budget2.json` — the recorded output of the budget 15 proof
   run.
+- `src/challenge-setup.mjs`: the one time challenge setup (fresh wallet,
+  funding, budget 16, throwaway checkout, quote signing). Refuses to run
+  twice.
+- `src/proof-client-challenge.mjs`: an MCP client that runs the challenge
+  proof and checks every outcome.
+- `src/scoreboard.mjs`: the scoreboard generator covering budgets 14, 15
+  and 16. Read only.
+- `challenge-state.json`: the challenge public record: addresses, terms,
+  funding hashes, and every signed quote.
+- `challenge-proof.json`: the recorded output of the challenge proof run.
+- `scoreboard.json` and `scoreboard.md`: the generated scoreboard.

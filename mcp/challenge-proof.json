@@ -1,0 +1,140 @@
+{
+  "ranAt": "2026-12-09T00:31:04.984Z",
+  "budgetId": 16,
+  "steps": {
+    "serverInfo": {
+      "name": "otto-mcp",
+      "chainId": 44005,
+      "rpcUrl": "https://rpc-test.qday.info",
+      "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+      "agentBudgetContract": "0xFD3b97d289c303322e5C3BFcF6Fa34AFFA4151BA",
+      "settleCheckouts": [
+        "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+        "0x91ABE344F88c312362bB9DE5a1E71B1461971b67"
+      ],
+      "agent": "0x3F2De5f0853e7b9987c7ED98aa8eF689a17cF1f4",
+      "submitter": "0x3F2De5f0853e7b9987c7ED98aa8eF689a17cF1f4",
+      "canPay": true
+    },
+    "listBudgets": {
+      "agent": "0x3F2De5f0853e7b9987c7ED98aa8eF689a17cF1f4",
+      "budgets": [
+        {
+          "budgetId": 16,
+          "owner": "0x3EFe17e855fD3D76EdD06BA87D84a9D5C7D26D9C",
+          "agent": "0x3F2De5f0853e7b9987c7ED98aa8eF689a17cF1f4",
+          "totalCap": "500000",
+          "totalCapTusd8": "0.5",
+          "perPaymentCap": "100000",
+          "perPaymentCapTusd8": "0.1",
+          "spent": "0",
+          "spentTusd8": "0",
+          "remaining": "500000",
+          "remainingTusd8": "0.5",
+          "expiry": 1797724800,
+          "expiryIso": "2026-12-20T00:00:00.000Z",
+          "revoked": false
+        }
+      ]
+    },
+    "statusBefore": {
+      "budgetId": 16,
+      "owner": "0x3EFe17e855fD3D76EdD06BA87D84a9D5C7D26D9C",
+      "agent": "0x3F2De5f0853e7b9987c7ED98aa8eF689a17cF1f4",
+      "totalCap": "500000",
+      "totalCapTusd8": "0.5",
+      "perPaymentCap": "100000",
+      "perPaymentCapTusd8": "0.1",
+      "spent": "0",
+      "spentTusd8": "0",
+      "remaining": "500000",
+      "remainingTusd8": "0.5",
+      "expiry": 1797724800,
+      "expiryIso": "2026-12-20T00:00:00.000Z",
+      "revoked": false,
+      "sellers": [
+        {
+          "settleCheckout": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+          "merchant": "0x14B1aa000Fa304A8CCB1eBCEa30e7284d936E7aE",
+          "onAllowlist": true
+        },
+        {
+          "settleCheckout": "0x91ABE344F88c312362bB9DE5a1E71B1461971b67",
+          "merchant": "0xfa4686f316171bc65FD5d86F22343A594F0d2b63",
+          "onAllowlist": true
+        }
+      ],
+      "agentTokenBalance": "500000",
+      "agentTokenBalanceTusd8": "0.5"
+    },
+    "proofSettle": {
+      "outcome": "settled",
+      "tx": "0x79d2b2202be948cab4d2d00cd7c95a56e171d55677fdc5ee22f56ccf2aaae7f2",
+      "block": 5239038,
+      "budgetId": 16,
+      "invoiceId": "0x0f4aa3b1e1e057060f22ae28d29628c3ef0038d222d1d6b0ad2095e8f3e2ad44",
+      "settleCheckout": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+      "amount": "50000",
+      "amountTusd8": "0.05",
+      "settledOnChain": true,
+      "settledAmount": "50000",
+      "settledAmountTusd8": "0.05",
+      "budgetSpent": "50000",
+      "budgetSpentTusd8": "0.05",
+      "budgetRemaining": "450000",
+      "budgetRemainingTusd8": "0.45"
+    },
+    "overCap": {
+      "outcome": "refused",
+      "tx": "0x67a80e307f7a6b33653765c3d14bde75721da29005bae217b0d3f538200040c7",
+      "block": 5239042,
+      "check": "per_payment_cap_exceeded",
+      "error": "PerPaymentCapExceeded",
+      "errorArgs": [
+        "150000",
+        "100000"
+      ],
+      "detail": "AgentBudget/SettleCheckout refused this payment at the PerPaymentCapExceeded check. The transaction reverted on chain and no token moved.",
+      "budgetId": 16,
+      "invoiceId": "0xb18bc8624c01e660498c1d092dc23bd8c4bb8561a2dd74d9ba94a17b0a9e3ceb",
+      "amount": "150000",
+      "amountTusd8": "0.15"
+    },
+    "statusAfter": {
+      "budgetId": 16,
+      "owner": "0x3EFe17e855fD3D76EdD06BA87D84a9D5C7D26D9C",
+      "agent": "0x3F2De5f0853e7b9987c7ED98aa8eF689a17cF1f4",
+      "totalCap": "500000",
+      "totalCapTusd8": "0.5",
+      "perPaymentCap": "100000",
+      "perPaymentCapTusd8": "0.1",
+      "spent": "50000",
+      "spentTusd8": "0.05",
+      "remaining": "450000",
+      "remainingTusd8": "0.45",
+      "expiry": 1797724800,
+      "expiryIso": "2026-12-20T00:00:00.000Z",
+      "revoked": false,
+      "sellers": [
+        {
+          "settleCheckout": "0x2448bbeBbd786C6723c03C81EB42A7D1dcaCb9cf",
+          "merchant": "0x14B1aa000Fa304A8CCB1eBCEa30e7284d936E7aE",
+          "onAllowlist": true
+        },
+        {
+          "settleCheckout": "0x91ABE344F88c312362bB9DE5a1E71B1461971b67",
+          "merchant": "0xfa4686f316171bc65FD5d86F22343A594F0d2b63",
+          "onAllowlist": true
+        }
+      ],
+      "agentTokenBalance": "450000",
+      "agentTokenBalanceTusd8": "0.45"
+    }
+  },
+  "expectations": {
+    "proof settles": true,
+    "over cap refused at per payment cap": true,
+    "budget spent is exactly the one genuine proof payment": true,
+    "budget remaining is 0.45 tUSD8": true
+  }
+}
