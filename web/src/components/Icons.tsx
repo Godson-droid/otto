@@ -45,6 +45,10 @@ export const TreeIcon = () => (
   <svg {...nav}><rect x="9" y="2.5" width="6" height="6" rx="1.5" /><rect x="2.5" y="15.5" width="6" height="6" rx="1.5" /><rect x="15.5" y="15.5" width="6" height="6" rx="1.5" /><path d="M12 8.5v3.5M5.5 15.5v-1.75A1.75 1.75 0 0 1 7.25 12h9.5a1.75 1.75 0 0 1 1.75 1.75v1.75M12 12v.01" /></svg>
 );
 
+export const StoryIcon = () => (
+  <svg {...nav}><circle cx="5" cy="5" r="2.2" /><circle cx="19" cy="12" r="2.2" /><circle cx="5" cy="19" r="2.2" /><path d="M7 6.2 16.8 10.8M7 17.8l9.8-4.6" /></svg>
+);
+
 export const TargetIcon = () => (
   <svg {...nav}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></svg>
 );
