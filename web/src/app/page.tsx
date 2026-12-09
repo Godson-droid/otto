@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getAbiItem } from "viem";
 import { useAccount, usePublicClient, useReadContract, useReadContracts } from "wagmi";
+import { LiveRecord } from "@/components/LiveRecord";
 import { useToken } from "@/components/useToken";
 import { CountUp, Notice, SkeletonRows, Skl, Tag, TrendChart, type TrendPoint } from "@/components/ui";
 import { useNetwork } from "@/lib/network";
@@ -166,6 +167,8 @@ export default function DashboardPage() {
           <Link className="btn" href="/request">Request a payment</Link>
         </div>
       </div>
+
+      <LiveRecord />
 
       {!settle && (
         <Notice tone="warning" title="Otto is not deployed on this network yet">

@@ -39,7 +39,11 @@ const all: Record<NetworkKey, Network> = {
     chain: aevumTestnet,
     checkout: address(process.env.NEXT_PUBLIC_CHECKOUT_AEVUM),
     settle: address(process.env.NEXT_PUBLIC_SETTLE_AEVUM),
-    agentBudget: address(process.env.NEXT_PUBLIC_AGENT_BUDGET_AEVUM),
+    // Otto's own agent budget contract, deployed for this entry. Same
+    // reasoning as the identity registry below: the address is public, the
+    // default lives here in code, and NEXT_PUBLIC_AGENT_BUDGET_AEVUM
+    // overrides it.
+    agentBudget: address(process.env.NEXT_PUBLIC_AGENT_BUDGET_AEVUM) ?? "0xFD3b97d289c303322e5C3BFcF6Fa34AFFA4151BA",
     // Otto's own identity registry, deployed for this entry. A contract address is
     // public — it ships in the browser bundle either way — so, like the
     // WalletConnect project id below, the default lives here in code and keeps the

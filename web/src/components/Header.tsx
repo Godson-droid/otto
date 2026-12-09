@@ -8,7 +8,7 @@ import { useAccount } from "wagmi";
 import { networks, repoUrl } from "@/lib/env";
 import { useNetwork } from "@/lib/network";
 import { useTheme } from "@/lib/theme";
-import { BotIcon, GitHubIcon, HomeIcon, MoonIcon, RequestIcon, SendIcon, ShieldIcon, SunIcon, TreeIcon } from "./Icons";
+import { BotIcon, GitHubIcon, HomeIcon, MoonIcon, RequestIcon, SendIcon, ShieldIcon, SunIcon, TargetIcon, TreeIcon } from "./Icons";
 
 const links = [
   { href: "/", label: "Home", icon: <HomeIcon /> },
@@ -17,6 +17,7 @@ const links = [
   { href: "/budget", label: "Agent budget", icon: <BotIcon /> },
   { href: "/sessions", label: "Session keys", icon: <ShieldIcon /> },
   { href: "/delegation", label: "Delegation", icon: <TreeIcon /> },
+  { href: "/challenge", label: "Challenge", icon: <TargetIcon /> },
 ];
 
 function NavItems() {
