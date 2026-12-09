@@ -80,8 +80,8 @@ export function LiveRecord() {
           <h2 className="text-title-card">The live record</h2>
           <p className="card-sub">
             Otto's whole December record, read from the chain itself. The totals below are counted from the contracts'
-            own settlement records and from replays of the refused transactions, not copied from any report. A first
-            read can take a little while; after that it refreshes on its own.
+            own settlement records and from replays of the refused transactions, not copied from any report. After
+            the first read it refreshes on its own.
           </p>
         </div>
         <Link className="btn secondary" href="/challenge">The open challenge</Link>
@@ -93,7 +93,7 @@ export function LiveRecord() {
           <Skl height={14} width="72%" />
           <Skl height={6} width="100%" />
           <Skl height={14} width="58%" />
-          <p className="fine">Reading two campaigns of settlements and refusals back from the chain. This first read is the slow one.</p>
+          <p className="fine">Reading the record from chain: every settlement and refusal in the two December campaigns.</p>
         </div>
       )}
       {failed && !record && (

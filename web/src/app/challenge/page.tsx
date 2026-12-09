@@ -227,7 +227,7 @@ export default function ChallengePage() {
             <Skl height={14} width="64%" />
             <Skl height={14} width="48%" />
             <Skl height={14} width="56%" />
-            <p className="fine">Finding and verifying every attempt on chain. The first read is the slow one.</p>
+            <p className="fine">Reading the attempts from chain and verifying each one.</p>
           </div>
         )}
         {feedFailed && !feed && <p className="empty">The attempts feed could not be read just now. It will be tried again shortly.</p>}
