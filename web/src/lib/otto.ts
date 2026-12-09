@@ -214,8 +214,9 @@ export function fmtAmount(base: bigint, decimals: number, symbol = "tUSD8"): str
   const v = neg ? -base : base;
   const scale = 10n ** BigInt(decimals);
   const whole = v / scale;
-  const frac = ((v % scale) * 100n) / scale;
-  const text = `${whole.toLocaleString("en-US")}.${frac.toString().padStart(2, "0")}`;
+  const fracDigits = decimals === 0 ? "00" : (v % scale).toString().padStart(decimals, "0").replace(/0+$/, "");
+  const frac = fracDigits.length < 2 ? fracDigits.padEnd(2, "0") : fracDigits;
+  const text = `${whole.toLocaleString("en-US")}.${frac}`;
   return `${neg ? "−" : ""}${text} ${symbol}`;
 }
 
